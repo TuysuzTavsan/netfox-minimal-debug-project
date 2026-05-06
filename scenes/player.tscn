@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://deae8q83b0tq5"]
+
+[ext_resource type="Script" uid="uid://cn7vtodjtbprx" path="res://source/player.gd" id="1_dqkch"]
+[ext_resource type="Script" uid="uid://d350u8evihs1u" path="res://addons/netfox/rollback/rollback-synchronizer.gd" id="1_g2els"]
+[ext_resource type="Script" uid="uid://byrgwv2o7hstx" path="res://addons/netfox.extras/state-machine/rewindable-state-machine.gd" id="2_qhqgy"]
+[ext_resource type="Script" uid="uid://c4vvqr071xhje" path="res://source/player_input.gd" id="3_qhqgy"]
+[ext_resource type="Script" uid="uid://bdv3hdoko7uqd" path="res://source/idle.gd" id="4_qlg0r"]
+[ext_resource type="Script" uid="uid://cdx335af13cx" path="res://source/in_vehicle.gd" id="5_tuyoq"]
+
+[node name="Player" type="Node" unique_id=184971289 node_paths=PackedStringArray("rollback_syncronizer", "rewindable_state_machine", "player_input")]
+script = ExtResource("1_dqkch")
+rollback_syncronizer = NodePath("RollbackSynchronizer")
+rewindable_state_machine = NodePath("RewindableStateMachine")
+player_input = NodePath("PlayerInput")
+
+[node name="RollbackSynchronizer" type="Node" parent="." unique_id=1849238543 node_paths=PackedStringArray("root")]
+script = ExtResource("1_g2els")
+root = NodePath("..")
+state_properties = Array[String](["RewindableStateMachine:state", ":current_vehicle_path"])
+input_properties = Array[String](["PlayerInput:is_entering"])
+metadata/_custom_type_script = "uid://d350u8evihs1u"
+
+[node name="RewindableStateMachine" type="Node" parent="." unique_id=421495439]
+script = ExtResource("2_qhqgy")
+metadata/_custom_type_script = "uid://byrgwv2o7hstx"
+
+[node name="Idle" type="Node" parent="RewindableStateMachine" unique_id=1736206882 node_paths=PackedStringArray("player")]
+script = ExtResource("4_qlg0r")
+player = NodePath("../..")
+metadata/_custom_type_script = "uid://bdv3hdoko7uqd"
+
+[node name="InVehicle" type="Node" parent="RewindableStateMachine" unique_id=1170271842 node_paths=PackedStringArray("player")]
+script = ExtResource("5_tuyoq")
+player = NodePath("../..")
+metadata/_custom_type_script = "uid://cdx335af13cx"
+
+[node name="PlayerInput" type="Node" parent="." unique_id=1750325460]
+script = ExtResource("3_qhqgy")
+metadata/_custom_type_script = "uid://c4vvqr071xhje"
